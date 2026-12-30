@@ -1,0 +1,23 @@
+name: ApexFlow PRO — Free 24/7 Cloud Phone Alerts
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  scan-markets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run ApexFlow Live Scanner & Send Phone Alerts
+        env:
+          NTFY_TOPIC: apexflow-jaffery-7749
+        run: node backtester/live_alerts.mjs 15m --once
